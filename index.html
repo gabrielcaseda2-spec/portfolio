@@ -54,6 +54,7 @@ nav a.cta{color:var(--accent);font-weight:600}
 .reel{display:grid;grid-template-columns:repeat(2,minmax(0,210px));gap:16px;justify-content:end;align-items:start}
 .vh{margin:0;display:flex;flex-direction:column;gap:8px}
 .vh-tag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink);background:var(--accent);border-radius:999px;padding:4px 11px}
+.style-tag{display:inline-block;align-self:flex-start;width:fit-content;margin-bottom:10px;font-family:var(--head);font-size:15px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);background:var(--accent);border-radius:8px;padding:6px 12px;box-shadow:0 6px 20px -10px rgba(226,178,92,.6)}
 .vh figcaption{font-size:13px;color:var(--muted);line-height:1.35}
 .hooks{list-style:none;margin:0;padding:0;counter-reset:h}
 .hooks li{counter-increment:h;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted);display:flex;gap:12px}
@@ -286,7 +287,7 @@ const PROOF = [
 ];
 const V = n => "videos/" + n + ".mp4";
 const WORK = [
-  { g:"UGC · social proof", t:"The support group", p:"A room of women who already switched.", tag:"UGC", video:V("hook1"), top:3 },
+  { style:"UGC", g:"Fibro · social proof", t:"The support group", p:"A room of women who already switched.", tag:"UGC", video:V("hook1"), top:3 },
   { g:"Fibro · authority · 4 openers", t:"What my rheumatologist said", p:"Same doctor-backed body, four openers: the bra trap, stop doing this, bra vs. braless, the warning.", tag:"Hooks",
     hooks:[V("b189h1"),V("b189h2"),V("b189h3"),V("b189h4")], top:1 },
   { g:"Fibro · pattern interrupt", t:"Don't buy this tank", p:"Tells viewers not to buy, and pulls in the ones in pain.", tag:"UGC", video:V("b225") },
@@ -294,7 +295,7 @@ const WORK = [
   { g:"History chart · 4 voices", t:"What was going on in China", p:"The same question from a husband, wife, grandma and grandpa.", tag:"Hooks",
     hooks:[V("b15h1"),V("b15h2"),V("b15h3"),V("b15h4")], top:2 },
   { g:"History chart · gift angle", t:"Every mom in the group chat", p:"How a mom might describe one Christmas gift.", tag:"UGC", video:V("b21h1") },
-  { g:"VSL · confession open", t:"Irene, I'm sorry", p:"An apology VSL between two sisters. Curiosity does the stopping.", tag:"Story", video:V("b373h1"), top:7 },
+  { style:"VSL", g:"Confession open", t:"Irene, I'm sorry", p:"An apology VSL between two sisters. Curiosity does the stopping.", tag:"Story", video:V("b373h1"), top:7 },
   { g:"Fibro · FOMO", t:"The bra trap", p:"Years of choosing between pain and support, and the doctor's little secret.", tag:"UGC", video:V("b224h1") },
   { g:"Fibro · gap in the market", t:"Nobody made one for us", p:"The category failed her, so eleven women made their own.", tag:"Story", video:V("b271") },
   { g:"Fibro · in media res", t:"That's how I ended every workday", p:"Opens mid-moment in the car. The removal ritual is the hook.", tag:"Story", video:V("b288") },
@@ -303,10 +304,10 @@ const WORK = [
   { g:"Fibro · education hook", t:"What to actually look for", p:"Green-screen expert plus 3D body cutaways, then the product.", tag:"UGC", video:V("b256") },
   { g:"Fibro · authority", t:"My rheumatologist warned me", p:"A second pass at the bra-trap angle, built on the mechanism.", tag:"UGC", video:V("b278") },
   { g:"History chart · identity hook", t:"I'm a Bible nerd", p:"Calls the buyer by the name they use for themselves.", tag:"UGC", video:V("b143") },
-  { g:"Claymation · history chart", t:"The Colosseum & Jesus, same century", p:"One surprising fact stops the viewer, then clay animation tells it.", tag:"Animation", video:V("b144"), top:4 },
+  { style:"Claymation", g:"History chart", t:"The Colosseum & Jesus, same century", p:"One surprising fact stops the viewer, then clay animation tells it.", tag:"Animation", video:V("b144"), top:4 },
   { g:"History chart · clay animation", t:"Pompeii, same century as Jesus", p:"Clay-style AI animation carrying a history fact into the product.", tag:"Animation", video:V("b055") },
-  { g:"3D animation", t:"The doctor's visit", p:"Pixar-style 3D scene, built shot by shot.", tag:"Animation", video:V("anim3"), top:5 },
-  { g:"2D motion graphics", t:"The debt did", p:"Kinetic type and flat motion graphics telling how a retail giant fell.", tag:"Animation", video:V("wgd2d"), top:6 },
+  { style:"3D animation", g:"Character scene", t:"The doctor's visit", p:"Pixar-style 3D scene, built shot by shot.", tag:"Animation", video:V("anim3"), top:5 },
+  { style:"2D motion graphics", g:"Business story", t:"The debt did", p:"Kinetic type and flat motion graphics telling how a retail giant fell.", tag:"Animation", video:V("wgd2d"), top:6 },
   { g:"Animation · 3D", t:"The fitting", p:"Character animation with consistent faces across shots.", tag:"Animation", video:V("anim6") }
 ];
 
@@ -318,7 +319,7 @@ function card(w){
     return `<article class="card set"><div class="trio" style="grid-template-columns:repeat(${w.hooks.length===4?4:Math.min(w.hooks.length,3)},minmax(0,1fr))">${w.hooks.map((h,i)=>`<div>${vid(h, w.t+' hook '+(i+1))}<small>Hook ${i+1}</small></div>`).join('')}</div>
       <div class="grp">${esc(w.g)}</div><h3>${esc(w.t)}</h3><p>${esc(w.p)}</p><span class="tag">${esc(w.tag)}</span></article>`;
   }
-  return `<article class="card">${w.video ? vid(w.video, w.t) : poster(w)}<div class="grp">${esc(w.g)}</div><h3>${esc(w.t)}</h3><p>${esc(w.p)}</p><span class="tag">${esc(w.tag)}</span></article>`;
+  return `<article class="card">${w.style ? `<span class="style-tag">${esc(w.style)}</span>` : ''}${w.video ? vid(w.video, w.t) : poster(w)}<div class="grp">${esc(w.g)}</div><h3>${esc(w.t)}</h3><p>${esc(w.p)}</p><span class="tag">${esc(w.tag)}</span></article>`;
 }
 
 document.getElementById('proof').innerHTML = PROOF.map(p => `<div class="stat${p.hl ? ' hl' : ''}"><b>${esc(p.value)}</b><span>${esc(p.label)}</span>${p.tag ? `<br><span class="tag">${esc(p.tag)}</span>` : ''}</div>`).join('');
