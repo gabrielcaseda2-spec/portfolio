@@ -45,7 +45,7 @@ nav a:hover,nav a[aria-current="page"]{color:var(--text)}
 nav a[aria-current="page"]{font-weight:600}
 nav a.cta{color:var(--accent);font-weight:600}
 
-.hero{padding-top:64px;padding-bottom:80px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero{padding-top:44px;padding-bottom:80px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 .name{font-family:var(--head);color:var(--muted);font-size:18px;margin:0 0 14px}
 .hero h1{font-size:clamp(40px,5.4vw,68px);line-height:1.03;margin-bottom:22px;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--muted)}
@@ -64,10 +64,16 @@ nav a.cta{color:var(--accent);font-weight:600}
 .poster q{font-family:var(--head);font-size:clamp(20px,2.2vw,26px);line-height:1.15;color:var(--text)}
 .poster small{color:var(--dim);font-size:13px}
 
-.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
-.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.stat b{display:block;font-family:var(--head);font-size:clamp(28px,3vw,36px);font-weight:600;color:var(--accent);line-height:1.15}
-.stat span{color:var(--muted);font-size:15px}
+.proof{padding:36px 0 4px}
+.proof-eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:600}
+.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:24px 22px 22px}
+.stat::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent)}
+.stat.hl{border-color:var(--accent);background:linear-gradient(160deg,rgba(226,178,92,.16),var(--panel) 70%);box-shadow:0 0 0 1px rgba(226,178,92,.25),0 12px 40px -18px rgba(226,178,92,.45)}
+.stat b{display:block;font-family:var(--head);font-size:clamp(32px,3.4vw,44px);font-weight:700;color:var(--accent);line-height:1.1;margin-bottom:6px}
+.stat span{color:var(--muted);font-size:15px;line-height:1.45}
+.stat span.tag{color:var(--ink)}
+.stat .tag{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;color:var(--ink);background:var(--accent);border-radius:999px;padding:3px 10px}
 
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .step{border-top:1px solid var(--line2);padding-top:22px}
@@ -148,6 +154,8 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
 
 <main>
 <div class="page" id="home">
+  <div class="proof"><div class="wrap"><p class="proof-eyebrow">Results, at a glance</p><div class="proof-grid" id="proof"></div></div></div>
+
   <div class="wrap hero">
     <div>
       <p class="name">Laurence Gabriel Caseda · AI ads video editor &amp; creative strategist</p>
@@ -161,16 +169,13 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
     <div class="reel">
       <div class="media"><video data-src="videos/b271.mp4" autoplay muted loop playsinline controls aria-label="Nobody made a bra for women with fibromyalgia"></video></div>
       <div>
-        <p class="cap">Nobody made one for us · story ad</p>
+        <p class="cap">Nobody made one for us · story ad. The category failed her, so she and ten other women made their own.</p>
         <ol class="hooks">
           <li>"Nobody made a bra for women with fibromyalgia."</li>
-          <li>The category failed her, so she and ten other women made their own.</li>
         </ol>
       </div>
     </div>
   </div>
-
-  <div class="proof"><div class="wrap proof-grid" id="proof"></div></div>
 
   <section>
     <div class="wrap">
@@ -267,8 +272,8 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
    video: a file like "videos/ad.mp4". hooks: a list of files for a hook set. Leave empty for a title card. */
 const EMAIL = "gabrielcaseda2@gmail.com";
 const PROOF = [
-  { value: "$300K+", label: "Ad spend behind ads I've made, for a single brand" },
-  { value: "$80K", label: "Spend on my top single creative" },
+  { value: "$300K+", label: "Ad spend behind ads I've made, for a single brand", hl: true, tag: "Single brand" },
+  { value: "$80K", label: "Spend on my top single creative", hl: true, tag: "Top creative" },
   { value: "19", label: "Ads in this portfolio, 35 clips" },
   { value: "2 yrs", label: "Making AI video ads" }
 ];
@@ -312,7 +317,7 @@ function card(w){
   return `<article class="card">${w.video ? vid(w.video, w.t) : poster(w)}<div class="grp">${esc(w.g)}</div><h3>${esc(w.t)}</h3><p>${esc(w.p)}</p><span class="tag">${esc(w.tag)}</span></article>`;
 }
 
-document.getElementById('proof').innerHTML = PROOF.map(p => `<div class="stat"><b>${esc(p.value)}</b><span>${esc(p.label)}</span></div>`).join('');
+document.getElementById('proof').innerHTML = PROOF.map(p => `<div class="stat${p.hl ? ' hl' : ''}"><b>${esc(p.value)}</b><span>${esc(p.label)}</span>${p.tag ? `<br><span class="tag">${esc(p.tag)}</span>` : ''}</div>`).join('');
 document.getElementById('teaser').innerHTML = WORK.filter(w => w.top).sort((a,b)=>a.top-b.top).map(card).join('');
 
 const tags = ["All","Hooks","UGC","Story","Animation"];
