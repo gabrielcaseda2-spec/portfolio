@@ -51,7 +51,10 @@ nav a.cta{color:var(--accent);font-weight:600}
 .hero h1 em{font-style:normal;color:var(--muted)}
 .lede{color:var(--muted);font-size:19px;max-width:560px;margin:0 0 28px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.reel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:18px;align-items:end}
+.reel{display:grid;grid-template-columns:repeat(2,minmax(0,210px));gap:16px;justify-content:end;align-items:start}
+.vh{margin:0;display:flex;flex-direction:column;gap:8px}
+.vh-tag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink);background:var(--accent);border-radius:999px;padding:4px 11px}
+.vh figcaption{font-size:13px;color:var(--muted);line-height:1.35}
 .hooks{list-style:none;margin:0;padding:0;counter-reset:h}
 .hooks li{counter-increment:h;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted);display:flex;gap:12px}
 .hooks li::before{content:"H" counter(h);font-family:var(--head);color:var(--accent);font-weight:600;flex:none}
@@ -133,7 +136,7 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
   section{padding:64px 0}
   .wrap,.nav{padding-left:18px;padding-right:18px}
   .steps{grid-template-columns:1fr}
-  .reel{grid-template-columns:1fr}
+  .reel{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}
   .card.set{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -167,13 +170,16 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
       </div>
     </div>
     <div class="reel">
-      <div class="media"><video data-src="videos/b271.mp4" autoplay muted loop playsinline controls aria-label="Nobody made a bra for women with fibromyalgia"></video></div>
-      <div>
-        <p class="cap">Nobody made one for us · story ad. The category failed her, so she and ten other women made their own.</p>
-        <ol class="hooks">
-          <li>"Nobody made a bra for women with fibromyalgia."</li>
-        </ol>
-      </div>
+      <figure class="vh">
+        <span class="vh-tag">Sample visual hook</span>
+        <div class="media"><video data-src="videos/b271.mp4" autoplay muted loop playsinline controls aria-label="Nobody made a bra for women with fibromyalgia"></video></div>
+        <figcaption>Nobody made one for us</figcaption>
+      </figure>
+      <figure class="vh">
+        <span class="vh-tag">Sample visual hook</span>
+        <div class="media"><video data-src="videos/b278.mp4" autoplay muted loop playsinline controls aria-label="My rheumatologist warned me"></video></div>
+        <figcaption>My rheumatologist warned me</figcaption>
+      </figure>
     </div>
   </div>
 
