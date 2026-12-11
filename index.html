@@ -206,7 +206,7 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
   <section class="next">
     <div class="wrap">
       <h2>That's the first few seconds. The rest is on page 2.</h2>
-      <p>All 19 ads and 35 clips, every hook test, the case study behind the top creative, and how to start a project.</p>
+      <p>All 19 ads and 25 clips, every hook test, the case study behind the top creative, and how to start a project.</p>
       <a class="btn btn-primary big" href="#portfolio">Open page 2 →</a>
     </div>
   </section>
@@ -280,25 +280,21 @@ const EMAIL = "gabrielcaseda2@gmail.com";
 const PROOF = [
   { value: "$300K+", label: "Ad spend behind ads I've made, for a single brand", hl: true, tag: "Single brand" },
   { value: "$80K", label: "Spend on my top single creative", hl: true, tag: "Top creative" },
-  { value: "19", label: "Ads in this portfolio, 35 clips" },
+  { value: "19", label: "Ads in this portfolio, 25 clips" },
   { value: "2 yrs", label: "Making AI video ads" }
 ];
 const V = n => "videos/" + n + ".mp4";
 const WORK = [
-  { g:"Fibro · social proof · 3 openers", t:"The support group", p:"A room of women who already switched. Three ways into the same body.", tag:"Hooks",
-    hooks:[V("hook1"),V("hook2"),V("hook3")], top:1 },
+  { g:"Fibro · social proof", t:"The support group", p:"A room of women who already switched.", tag:"UGC", video:V("hook1"), top:1 },
   { g:"Fibro · authority · 4 openers", t:"What my rheumatologist said", p:"Same doctor-backed body, four openers: the bra trap, stop doing this, bra vs. braless, the warning.", tag:"Hooks",
     hooks:[V("b189h1"),V("b189h2"),V("b189h3"),V("b189h4")], top:2 },
   { g:"Fibro · pattern interrupt", t:"Don't buy this tank", p:"Tells viewers not to buy, and pulls in the ones in pain.", tag:"UGC", video:V("b225"), top:3 },
   { g:"Animation · song ad", t:"Every morning, same old fight", p:"A 3D animated story set to a song, for when a talking head isn't the move.", tag:"Animation", video:V("animmusic"), top:4 },
   { g:"History chart · 4 voices", t:"What was going on in China", p:"The same question from a husband, wife, grandma and grandpa.", tag:"Hooks",
     hooks:[V("b15h1"),V("b15h2"),V("b15h3"),V("b15h4")], top:5 },
-  { g:"History chart · 6 gift hooks", t:"Every mom in the group chat", p:"Six ways a mom might describe one Christmas gift. One body.", tag:"Hooks",
-    hooks:[V("b21h1"),V("b21h2"),V("b21h3"),V("b21h4"),V("b21h5"),V("b21h6")] },
-  { g:"Confession open · 3 openers", t:"Irene, I'm sorry", p:"An admitted debt between sisters. Curiosity does the stopping.", tag:"Hooks",
-    hooks:[V("b373h1"),V("b373h2"),V("b373h3")] },
-  { g:"Fibro · FOMO · 2 openers", t:"The bra trap", p:"Two routes into the same trap: years of choosing, and the doctor's little secret.", tag:"Hooks",
-    hooks:[V("b224h1"),V("b224h3")] },
+  { g:"History chart · gift angle", t:"Every mom in the group chat", p:"How a mom might describe one Christmas gift.", tag:"UGC", video:V("b21h1") },
+  { g:"Confession open", t:"Irene, I'm sorry", p:"An admitted debt between sisters. Curiosity does the stopping.", tag:"Story", video:V("b373h1") },
+  { g:"Fibro · FOMO", t:"The bra trap", p:"Years of choosing between pain and support, and the doctor's little secret.", tag:"UGC", video:V("b224h1") },
   { g:"Fibro · gap in the market", t:"Nobody made one for us", p:"The category failed her, so eleven women made their own.", tag:"Story", video:V("b271") },
   { g:"Fibro · in media res", t:"That's how I ended every workday", p:"Opens mid-moment in the car. The removal ritual is the hook.", tag:"Story", video:V("b288") },
   { g:"AI drama · 6 minutes", t:"Two O'Clock", p:"A fully AI-generated drama ad with a live-action look.", tag:"Story", video:V("b319") },
