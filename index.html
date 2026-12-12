@@ -125,6 +125,12 @@ nav a.cta{color:var(--accent);font-weight:600}
 .contact h2{margin:0 auto 18px;font-size:clamp(32px,4.6vw,54px)}
 .contact p{color:var(--muted);font-size:19px;max-width:580px;margin:0 auto 28px}
 .contact .ctas{justify-content:center}
+.reach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1120px;margin:0 auto}
+@media (max-width:1040px){.reach{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.reach-card{background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--accent);border-radius:14px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.reach-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.reach-card .addr{margin:0;font-size:15px;word-break:break-word}
+@media (max-width:760px){.reach{grid-template-columns:1fr}}
 .addr{margin-top:16px;font-size:16px;color:var(--text)}
 footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border-top:1px solid var(--line)}
 
@@ -151,7 +157,7 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
     <nav aria-label="Main">
       <a href="#home" class="pg" data-p="home">1 · Highlights</a>
       <a href="#portfolio" class="pg" data-p="portfolio">2 · All work</a>
-      <a class="cta" href="#contact">Request a trial →</a>
+      <a class="cta" href="#contact">Work with me →</a>
     </nav>
   </div>
 </header>
@@ -167,7 +173,7 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
       <p class="lede">The edit is the last step. First the angle, then enough hooks that one of them is worth leaving money on.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#portfolio">See all the work →</a>
-        <a class="btn btn-ghost" href="#contact">Request a trial task</a>
+        <a class="btn btn-ghost" href="#contact">Work with me</a>
       </div>
     </div>
     <div class="reel">
@@ -207,7 +213,7 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
   <section class="next">
     <div class="wrap">
       <h2>That's the first few seconds. The rest is on page 2.</h2>
-      <p>All 20 sample ads and 26 clips, every hook test, the case study behind the top creative, and how to get a trial task.</p>
+      <p>All 20 sample ads and 26 clips, every hook test, the case study behind the top creative, and how to reach me.</p>
       <a class="btn btn-primary big" href="#portfolio">Open page 2 →</a>
     </div>
   </section>
@@ -218,7 +224,7 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
     <div class="wrap">
       <p class="eyebrow">Page 2 · All work</p>
       <h2>Every ad, and the thinking behind it.</h2>
-      <nav class="jump" aria-label="Page 2 sections"><a href="#work">The work</a><a href="#case-study">Case study</a><a href="#contact">Trial task</a></nav>
+      <nav class="jump" aria-label="Page 2 sections"><a href="#work">The work</a><a href="#case-study">Case study</a><a href="#contact">Contact</a></nav>
     </div>
   </section>
 
@@ -261,14 +267,15 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <p class="eyebrow">Trial task</p>
-      <h2>Want proof on your product? Give me a trial task.</h2>
-      <p>Send a short brief or just your product link. Message me on OnlineJobs and I'll reply with the angle and hooks I'd test first, then make the trial ad.</p>
-      <div class="ctas">
-        <a class="btn btn-primary" href="https://www.onlinejobs.ph/jobseekers/info/4301839" target="_blank" rel="noopener">Message me on OnlineJobs →</a>
-        <button class="btn btn-ghost" type="button" id="copyBtn">Copy my email</button>
+      <p class="eyebrow">Let's work together</p>
+      <h2>Your next winning ad is probably one hook away.</h2>
+      <p>Starting from zero? Send the product link and I'll come back with the angle, the hooks I'd test first and a first cut. Already have briefs or scripts? Send them over and I'll turn them into ready-to-run ads, with extra hooks to test.</p>
+      <div class="reach">
+        <div class="reach-card"><span class="reach-k">Email</span><p class="addr" id="emailText"></p><button class="btn btn-primary" type="button" id="copyBtn">Copy my email</button></div>
+        <div class="reach-card"><span class="reach-k">WhatsApp</span><p class="addr">+63 991 055 7781</p><a class="btn btn-primary" href="https://wa.me/639910557781" target="_blank" rel="noopener">Message on WhatsApp</a></div>
+        <div class="reach-card"><span class="reach-k">Discord</span><p class="addr" id="discordText">gaby080215</p><button class="btn btn-primary" type="button" id="copyDiscord">Copy my username</button></div>
+        <div class="reach-card"><span class="reach-k">OnlineJobs.ph</span><p class="addr">Laurence Gabriel Caseda</p><a class="btn btn-primary" href="https://www.onlinejobs.ph/jobseekers/info/4301839" target="_blank" rel="noopener">View my profile</a></div>
       </div>
-      <p class="addr" id="emailText"></p>
     </div>
   </section>
 </div>
@@ -338,6 +345,7 @@ fEl.addEventListener('click', e => { const b = e.target.closest('.f'); if (b) fi
 filter('All');
 
 document.getElementById('emailText').textContent = EMAIL;
+document.getElementById('copyDiscord').addEventListener('click', async e => { const u = document.getElementById('discordText').textContent; try { await navigator.clipboard.writeText(u); e.target.textContent = 'Copied'; } catch(_) { e.target.textContent = u; } });
 document.getElementById('copyBtn').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = 'Copied'; } catch(_) { e.target.textContent = EMAIL; }
 });
