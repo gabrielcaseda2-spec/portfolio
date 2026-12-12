@@ -173,7 +173,7 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
       <p class="lede">The edit is the last step. First the angle, then enough hooks that one of them is worth leaving money on.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#portfolio">See all the work →</a>
-        <a class="btn btn-ghost" href="#contact">Work with me</a>
+        <a class="btn btn-ghost" href="#contact-home">Work with me</a>
       </div>
     </div>
     <div class="reel">
@@ -215,6 +215,20 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
       <h2>That's the first few seconds. The rest is on page 2.</h2>
       <p>All 20 sample ads and 26 clips, every hook test, the case study behind the top creative, and how to reach me.</p>
       <a class="btn btn-primary big" href="#portfolio">Open page 2 →</a>
+    </div>
+  </section>
+
+  <section id="contact-home" class="contact">
+    <div class="wrap">
+      <p class="eyebrow">Let's work together</p>
+      <h2>Your next winning ad is probably one hook away.</h2>
+      <p>Starting from zero? Send the product link and I'll come back with the angle, the hooks I'd test first and a first cut. Already have briefs or scripts? Send them over and I'll turn them into ready-to-run ads, with extra hooks to test.</p>
+      <div class="reach">
+        <div class="reach-card"><span class="reach-k">Email</span><p class="addr js-email"></p><button class="btn btn-primary js-copy-email" type="button">Copy my email</button></div>
+        <div class="reach-card"><span class="reach-k">WhatsApp</span><p class="addr">+63 991 055 7781</p><a class="btn btn-primary" href="https://wa.me/639910557781" target="_blank" rel="noopener">Message on WhatsApp</a></div>
+        <div class="reach-card"><span class="reach-k">Discord</span><p class="addr js-discord">gaby080215</p><button class="btn btn-primary js-copy-discord" type="button">Copy my username</button></div>
+        <div class="reach-card"><span class="reach-k">OnlineJobs.ph</span><p class="addr">Laurence Gabriel Caseda</p><a class="btn btn-primary" href="https://www.onlinejobs.ph/jobseekers/info/4301839" target="_blank" rel="noopener">View my profile</a></div>
+      </div>
     </div>
   </section>
 </div>
@@ -271,9 +285,9 @@ footer{padding:48px 0 40px;text-align:center;color:#7F7A71;font-size:14px;border
       <h2>Your next winning ad is probably one hook away.</h2>
       <p>Starting from zero? Send the product link and I'll come back with the angle, the hooks I'd test first and a first cut. Already have briefs or scripts? Send them over and I'll turn them into ready-to-run ads, with extra hooks to test.</p>
       <div class="reach">
-        <div class="reach-card"><span class="reach-k">Email</span><p class="addr" id="emailText"></p><button class="btn btn-primary" type="button" id="copyBtn">Copy my email</button></div>
+        <div class="reach-card"><span class="reach-k">Email</span><p class="addr js-email"></p><button class="btn btn-primary js-copy-email" type="button">Copy my email</button></div>
         <div class="reach-card"><span class="reach-k">WhatsApp</span><p class="addr">+63 991 055 7781</p><a class="btn btn-primary" href="https://wa.me/639910557781" target="_blank" rel="noopener">Message on WhatsApp</a></div>
-        <div class="reach-card"><span class="reach-k">Discord</span><p class="addr" id="discordText">gaby080215</p><button class="btn btn-primary" type="button" id="copyDiscord">Copy my username</button></div>
+        <div class="reach-card"><span class="reach-k">Discord</span><p class="addr js-discord">gaby080215</p><button class="btn btn-primary js-copy-discord" type="button">Copy my username</button></div>
         <div class="reach-card"><span class="reach-k">OnlineJobs.ph</span><p class="addr">Laurence Gabriel Caseda</p><a class="btn btn-primary" href="https://www.onlinejobs.ph/jobseekers/info/4301839" target="_blank" rel="noopener">View my profile</a></div>
       </div>
     </div>
@@ -344,11 +358,10 @@ function filter(t){
 fEl.addEventListener('click', e => { const b = e.target.closest('.f'); if (b) filter(b.dataset.t); });
 filter('All');
 
-document.getElementById('emailText').textContent = EMAIL;
-document.getElementById('copyDiscord').addEventListener('click', async e => { const u = document.getElementById('discordText').textContent; try { await navigator.clipboard.writeText(u); e.target.textContent = 'Copied'; } catch(_) { e.target.textContent = u; } });
-document.getElementById('copyBtn').addEventListener('click', async e => {
-  try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = 'Copied'; } catch(_) { e.target.textContent = EMAIL; }
-});
+const copyTo = (btn, text) => btn.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch(_) { btn.textContent = text; } });
+document.querySelectorAll('.js-email').forEach(el => el.textContent = EMAIL);
+document.querySelectorAll('.js-copy-email').forEach(b => copyTo(b, EMAIL));
+document.querySelectorAll('.js-copy-discord').forEach(b => copyTo(b, b.parentElement.querySelector('.js-discord').textContent));
 
 /* two pages, switched by the address hash */
 const pages = [...document.querySelectorAll('.page')];
